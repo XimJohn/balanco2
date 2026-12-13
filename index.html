@@ -445,7 +445,11 @@ function lerQuantidade(){
   if(!/^\d{1,9}([,.]\d{1,2})?$/.test(v)) return null;
   return Math.round(Number(v.replace(",","."))*100);
 }
-const chave = "balanco.contagem.v1";
+const usuario = (
+  new URLSearchParams(window.location.search).get("usuario") || "padrao"
+).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+
+const chave = "balanco.contagem.v1:" + (usuario || "padrao");
 const vazio = () => ({itens:[], exportacao:null});
 let dados = vazio(), editando = -1, selecionado = "", gravado = null;
 let avisoTimer;
